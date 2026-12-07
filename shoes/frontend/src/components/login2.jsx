@@ -1,5 +1,5 @@
 ﻿import { useContext, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import "./style.css"
 import { Context } from "./context"
 
@@ -64,7 +64,7 @@ export const Login2 = () => {
                         </div>
                         <button className="login2-submit" type="button" onClick={login}>Login <span>→</span></button>
                         <div className="login2-divider"><span>New to ShoeStore?</span></div>
-                        <a href="register" className="login2-register">Create an Account</a>
+                        <Link to="/register" className="login2-register">Create an Account</Link>
                     </form>
                 </div>
             </div>

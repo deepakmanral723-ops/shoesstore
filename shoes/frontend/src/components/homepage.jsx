@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link, Links } from "react-router-dom"
+import { Link } from "react-router-dom"
 import "./style.css"
 
 export const Home = () => {
@@ -52,9 +52,9 @@ export const Home = () => {
         <>
 
             <section className="p-0">
-                <a href="category-page.html" className="home text-center">
+                <Link to="/shop" className="home text-center">
                     <img src="../assets/images/shoes/full-banner/1.png" alt="" className="img-fluid blur-up lazyload" />
-                </a>
+                </Link>
             </section>
 
 
@@ -113,22 +113,22 @@ export const Home = () => {
                 <div className="container">
                     <div className="row partition2">
                         <div className="col-md-6">
-                            <a href="category-page.html">
+                            <Link to="/shop">
                                 <div className="collection-banner p-right text-center">
                                     <div className="img-part">
                                         <img src="../assets/images/shoes/banner/1.png" className="img-fluid blur-up lazyload" alt="" />
                                     </div>
                                 </div>
-                            </a>
+                            </Link>
                         </div>
                         <div className="col-md-6">
-                            <a href="category-page.html">
+                            <Link to="/shop">
                                 <div className="collection-banner p-right text-center">
                                     <div className="img-part">
                                         <img src="../assets/images/shoes/banner/2.png" className="img-fluid blur-up lazyload" alt="" />
                                     </div>
                                 </div>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -139,39 +139,29 @@ export const Home = () => {
                 <div className="container">
                     <div className="row background">
                         <div className="col">
-                            <a href="#!">
-                                <div className="contain-bg">
-                                    <h4 data-hover="size 06">size 06</h4>
-                                </div>
-                            </a>
+                            <div className="contain-bg">
+                                <h4 data-hover="size 06">size 06</h4>
+                            </div>
                         </div>
                         <div className="col">
-                            <a href="#!">
-                                <div className="contain-bg">
-                                    <h4>size 07</h4>
-                                </div>
-                            </a>
+                            <div className="contain-bg">
+                                <h4>size 07</h4>
+                            </div>
                         </div>
                         <div className="col">
-                            <a href="#!">
-                                <div className="contain-bg">
-                                    <h4>size 08</h4>
-                                </div>
-                            </a>
+                            <div className="contain-bg">
+                                <h4>size 08</h4>
+                            </div>
                         </div>
                         <div className="col">
-                            <a href="#!">
-                                <div className="contain-bg">
-                                    <h4>size 09</h4>
-                                </div>
-                            </a>
+                            <div className="contain-bg">
+                                <h4>size 09</h4>
+                            </div>
                         </div>
                         <div className="col">
-                            <a href="#!">
-                                <div className="contain-bg">
-                                    <h4>size 10</h4>
-                                </div>
-                            </a>
+                            <div className="contain-bg">
+                                <h4>size 10</h4>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -204,42 +194,42 @@ export const Home = () => {
                             <div className="slide-6 no-arrow d-flex justify-content-center">
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/1.png" alt="" /></a>
+                                        <img src="../assets/images/logos/1.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/2.png" alt="" /></a>
+                                        <img src="../assets/images/logos/2.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/3.png" alt="" /></a>
+                                        <img src="../assets/images/logos/3.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/4.png" alt="" /></a>
+                                        <img src="../assets/images/logos/4.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/5.png" alt="" /></a>
+                                        <img src="../assets/images/logos/5.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/6.png" alt="" /></a>
+                                        <img src="../assets/images/logos/6.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/7.png" alt="" /></a>
+                                        <img src="../assets/images/logos/7.png" alt="" />
                                     </div>
                                 </div>
                                 <div>
                                     <div className="logo-block">
-                                        <a href="#!"><img src="../assets/images/logos/8.png" alt="" /></a>
+                                        <img src="../assets/images/logos/8.png" alt="" />
                                     </div>
                                 </div>
                             </div>

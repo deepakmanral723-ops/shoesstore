@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { Bar, Pie } from "react-chartjs-2"
 import {
     ArcElement,
@@ -335,7 +336,7 @@ export const Dashboard = () => {
                     <div className="dashboard-pie-chart">
                         <Pie data={piedata} options={pieOptions} />
                     </div>
-                    <a className="dashboard-text-link" href="/orderlist">View all orders <span aria-hidden="true">→</span></a>
+                    <Link className="dashboard-text-link" to="/orderlist">View all orders <span aria-hidden="true">→</span></Link>
                 </article>
             </section>
 
@@ -346,7 +347,7 @@ export const Dashboard = () => {
                             <h2>Recent orders</h2>
                             <p>You have {order.length} orders in total</p>
                         </div>
-                        <a className="dashboard-text-link" href="/orderlist">See all <span aria-hidden="true">→</span></a>
+                        <Link className="dashboard-text-link" to="/orderlist">See all <span aria-hidden="true">→</span></Link>
                     </div>
                     <div className="dashboard-table-wrap">
                         <table className="dashboard-table">
@@ -377,7 +378,7 @@ export const Dashboard = () => {
                             <h2>Top products</h2>
                             <p>Best sellers this month</p>
                         </div>
-                        <a className="dashboard-text-link" href="/product">View all <span aria-hidden="true">→</span></a>
+                        <Link className="dashboard-text-link" to="/product">View all <span aria-hidden="true">→</span></Link>
                     </div>
                     <div className="dashboard-product-list">
                         <div className="dashboard-product">
@@ -423,7 +424,7 @@ export const Dashboard = () => {
                     <div className="dashboard-inventory-note">
                         <span className="dashboard-inventory-icon" aria-hidden="true">!</span>
                         <span><strong>Low stock alert</strong><br />4 products are running low</span>
-                        <a href="/product" aria-label="View low stock products">→</a>
+                        <Link to="/product" aria-label="View low stock products">→</Link>
                     </div>
                 </article>
             </section>

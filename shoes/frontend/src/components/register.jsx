@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import "./style.css"
 
 export const Register = () => {
@@ -72,7 +73,7 @@ export const Register = () => {
                         </div>
                         <button className="register-submit" type="button" onClick={signin}>Create Account <span>→</span></button>
                         <div className="register-divider"><span>Already have an account?</span></div>
-                        <a href="/" className="register-login">Sign in</a>
+                        <Link to="/" className="register-login">Sign in</Link>
                     </form>
                 </div>
             </div>

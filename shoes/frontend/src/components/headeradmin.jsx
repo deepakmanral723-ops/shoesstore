@@ -1,4 +1,5 @@
 import "./style.css"
+import { Link } from "react-router-dom"
 
 export const Adminheader = () => {
 
@@ -9,18 +10,18 @@ export const Adminheader = () => {
         <header className="admin-header">
             <div className="admin-header-container">
                 <nav className="admin-navbar" aria-label="Admin navigation">
-                    <a href="/home" className="admin-header-logo" aria-label="Shoes Store admin home">
+                    <Link to="/home" className="admin-header-logo" aria-label="Shoes Store admin home">
                         SHOES<span>ADMIN</span>
-                    </a>
+                    </Link>
 
                     <ul className="admin-nav-links">
-                        <li><a href="/dashboard">Dashboard</a></li>
-                        <li><a href="/brandproduct">Brands</a></li>
-                        <li><a href="/catagory">Category</a></li>
-                        <li><a href="/product">Productlist</a></li>
+                        <li><Link to="/dashboard">Dashboard</Link></li>
+                        <li><Link to="/brandproduct">Brands</Link></li>
+                        <li><Link to="/category">Category</Link></li>
+                        <li><Link to="/product">Productlist</Link></li>
                     </ul>
 
-                    <a href="/" className="admin-signin" onClick={clear}>Sign In</a>
+                    <Link to="/" className="admin-signin" onClick={clear}>Sign In</Link>
                 </nav>
             </div>
         </header>

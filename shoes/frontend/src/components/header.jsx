@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import "./style.css"
 import { Context } from "./context"
 
@@ -32,16 +33,16 @@ export const Header = () => {
         <header className="site-header">
             <div className="header-container">
                 <nav className="navbar" aria-label="Main navigation">
-                    <a href="/" className="header-logo" aria-label="Shoes Store home">
+                    <Link to="/home" className="header-logo" aria-label="Shoes Store home">
                         SHOES<span>STORE</span>
-                    </a>
+                    </Link>
 
                     <ul className="nav-links">
-                        <li><a href="/home">Home</a></li>
-                        <li><a href="/wishlist">Shop</a></li>
-                        <li><a href="/about">About Us</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                        <li><a href="/orderlist">Orders</a></li>
+                        <li><Link to="/home">Home</Link></li>
+                        <li><Link to="/shop">Shop</Link></li>
+                        <li><Link to="/about">About Us</Link></li>
+                        <li><Link to="/contact">Contact</Link></li>
+                        <li><Link to="/orderlist">Orders</Link></li>
                     </ul>
 
                     <div className="header-actions">
@@ -54,13 +55,13 @@ export const Header = () => {
                             <input type="search" placeholder="Search" aria-label="Search products" />
                         </label>
 
-                        <a href="/wishlist" className="header-icon-button" aria-label="Wishlist">
+                        <Link to="/wishlist" className="header-icon-button" aria-label="Wishlist">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.3l7.7-7.8a5.5 5.5 0 0 0 1.1-8.9z"></path>
                             </svg>
-                        </a>
+                        </Link>
 
-                        <a href="/checkout" className="header-icon-button header-cart" aria-label="Shopping cart">
+                        <Link to="/checkout" className="header-icon-button header-cart" aria-label="Shopping cart">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="9" cy="20" r="1"></circle>
                                 <circle cx="18" cy="20" r="1"></circle>
@@ -72,9 +73,9 @@ export const Header = () => {
                                     <span className="header-cart-count">{list.length}</span>
                                 )
                             }
-                        </a>
+                        </Link>
 
-                        <a href="/" className="header-login" onClick={Clear}>Sign In</a>
+                        <Link to="/" className="header-login" onClick={Clear}>Sign In</Link>
                     </div>
                 </nav>
             </div>
