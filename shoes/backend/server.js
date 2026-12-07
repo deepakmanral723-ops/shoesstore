@@ -1,23 +1,40 @@
 const mongoose = require("mongoose")  //connect all packages
+require("dotenv").config()
 const cors = require("cors")         //connect all packages
 const express = require("express")  //connect all packages
 const multer = require("multer")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
+const path = require("path")
+const fs = require("fs")
 
-const key = "yj55Uexc%%x"
+const key = process.env.JWT_SECRET
+const mongoUri = process.env.MONGODB_URI
+const port = process.env.PORT || 9000
+const frontendDist = path.resolve(__dirname, "../frontend/dist")
+const uploadDir = path.resolve(__dirname, "../frontend/public/uploads")
 
 const app = express()                      // make an app variable to connect express and cors
-app.use(cors())                           //
+app.use(cors({
+    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()) : true
+}))
 app.use(express.json())                  // convert into json 
 
-app.listen(9000, () => {              //make a server host 9000 
-    console.log("server is running") //console show on terminal to check its working or not
-})
+if (!key) {
+    console.error("JWT_SECRET is required")
+    process.exit(1)
+}
+if (!mongoUri) {
+    console.error("MONGODB_URI is required")
+    process.exit(1)
+}
 
-mongoose.connect("mongodb://localhost:27017/Shoes")      //connect with mongodb 
+mongoose.connect(mongoUri)
     .then(() => console.log("database connected"))      // then mean code running perfectly
-    .catch((err) => console.log(err))                  // catch means something error
+    .catch((err) => {
+        console.error("database connection failed", err)
+        process.exit(1)
+    })
 
 
 const Register = mongoose.Schema(
@@ -82,20 +99,18 @@ app.post("/api/login", async (req, res) => {
 
 
     const result = await Registermodel.findOne({ Email: req.body.email })
-    const cpass = bcrypt.compareSync(req.body.pass, result.Password)
-    if (result) {
-        if (cpass == true) {
-            let token = jwt.sign({
-                id: result._id, email: result.Email, utype: result.UserType
-            }, key, { expiresIn: "1h" })
-            res.send({ statuscode: 1, msg: "password matched", data: result, jwttoken: token })
-        }
-        else {
-            res.send({ statuscode: 0, msg: "password error" })
-        }
+    if (!result) {
+        return res.status(401).send({ statuscode: 0, msg: "user not found" })
+    }
+    const cpass = bcrypt.compareSync(req.body.pass || req.body.password, result.Password)
+    if (cpass == true) {
+        let token = jwt.sign({
+            id: result._id, email: result.Email, utype: result.UserType
+        }, key, { expiresIn: "1h" })
+        res.send({ statuscode: 1, msg: "password matched", data: result, jwttoken: token })
     }
     else {
-        res.send({ statuscode: 0, msg: "user not found" })
+        res.status(401).send({ statuscode: 0, msg: "password error" })
     }
 })
 
@@ -136,7 +151,8 @@ const mystorage = multer.diskStorage({  // multer job received a file. Where sho
 
 
     destination: (req, file, cb) => {
-        cb(null, "../frontend/public/uploads") // multer send image to giving destination
+        fs.mkdirSync(uploadDir, { recursive: true })
+        cb(null, uploadDir) // multer send image to giving destination
     },
     filename: (req, file, cb) => {
         pic = Date.now() + "-" + file.originalname,  // multer provide name to the image
@@ -483,6 +499,26 @@ app.delete("/api/orderdelete/:id", async (req, res) => {
         res.send({ statuscode: 0, msg: "error in detail delete" })
     }
 
+})
+
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ status: "ok" })
+})
+
+app.use("/uploads", express.static(uploadDir))
+
+if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist))
+    app.use((req, res, next) => {
+        if (req.method !== "GET" || req.path.startsWith("/api/") || req.path.startsWith("/uploads/")) {
+            return next()
+        }
+        res.sendFile(path.join(frontendDist, "index.html"))
+    })
+}
+
+app.listen(port, () => {
+    console.log(`server is running on port ${port}`)
 })
 
 // clear cart api

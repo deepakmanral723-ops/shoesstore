@@ -1,5 +1,13 @@
 {
-  "dependencies": {
-    "react-router-dom": "^7.18.4"
+  "name": "shoesstore",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix shoes/frontend install && npm --prefix shoes/frontend run build",
+    "start": "npm --prefix shoes/backend start",
+    "dev": "npm --prefix shoes/backend run dev",
+    "postinstall": "npm --prefix shoes/backend install"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
