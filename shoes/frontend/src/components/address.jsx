@@ -5,6 +5,9 @@ import { useContext } from "react"
 import { Context } from "./context"
 import { useEffect } from "react"
 import Swal from "sweetalert2"
+
+
+
 export const Address = () => {
 
     const sweetalert = () => {
@@ -33,12 +36,13 @@ export const Address = () => {
     const [state, setstate] = useState("")
     const [code, setcode] = useState("")
     const [country, setcountry] = useState("")
+    const [payment, setpayment] = useState("")
 
     const Complete = async () => {
 
         const Store = items.map((p) => ({
-            Pname: p.Pname,
-            Pimg: p.Pimg,
+            Pname: p.Productname,
+            Pimg: p.Productimage,
             Price: p.Price,
             Quantity: p.quantity
 
@@ -53,7 +57,10 @@ export const Address = () => {
         data.append("city", city)
         data.append("state", state)
         data.append("code", code)
+        data.append("userid", userid)
         data.append("country", country)
+        data.append("payment", payment)
+        data.append("totalamount", grandtotal)
         data.append("order", JSON.stringify(Store))
 
         const result = await fetch(`http://localhost:9000/api/detail`, {
@@ -75,7 +82,21 @@ export const Address = () => {
         }
 
     }
+    const Clear = async () => {
+        const result = await fetch(`http://localhost:9000/api/clearcart/${userid}`, {
+            method: "delete"
+        })
+        if (result) {
+            const res = await result.json()
+            if (res.statuscode === 1) {
 
+
+            }
+            else {
+                alert(res.msg)
+            }
+        }
+    }
     const Products = async () => {
         if (!userid) return
 
@@ -162,9 +183,23 @@ export const Address = () => {
                                     <label htmlFor="customer-country">Country</label>
                                     <input onChange={(x) => setcountry(x.target.value)} id="customer-country" name="country" autoComplete="country-name" placeholder="e.g. India" required />
                                 </div>
+                                <div className="payments-field">
+                                    <label htmlFor="payments">Payments Method</label>
+                                    <select onChange={(x) => setpayment(x.target.value)} name="paymentMethod" id="payments" defaultValue="">
+                                        <option value="">Select payments options</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Upi">Upi</option>
+                                        <option value="Netbanking">Netbanking</option>
+                                        <option value="Coupon code">Coupon code</option>
+                                    </select>
+                                </div>
+
                             </div>
 
-                            <button onClick={Complete} className="address-submit-button" type="button">
+                            <button onClick={() => {
+                                Complete();
+                                Clear();
+                            }} className="address-submit-button" type="button">
                                 Continue <span aria-hidden="true">→</span>
                             </button>
                             <p className="address-privacy-note">Your information is only used for this order.</p>

@@ -11,20 +11,20 @@ export const Header = () => {
     }
 
     const Cartitems = async () => {
-      if (!userid) return
+        if (!userid) return
 
-      const result=await fetch(`http://localhost:9000/api/checkout/${userid}`,{
-        method:"get"
-      })
-      if(result){
-        const res=await result.json()
-        if(res.statuscode===1){
-            setlist(res.data)
+        const result = await fetch(`http://localhost:9000/api/checkout/${userid}`, {
+            method: "get"
+        })
+        if (result) {
+            const res = await result.json()
+            if (res.statuscode === 1) {
+                setlist(res.data)
+            }
+            else {
+                alert(res.msg)
+            }
         }
-        else{
-            alert(res.msg)
-        }
-      }
     }
     useEffect(() => { Cartitems() }, [userid, cartRevision])
 
@@ -39,9 +39,9 @@ export const Header = () => {
                     <ul className="nav-links">
                         <li><a href="/home">Home</a></li>
                         <li><a href="/wishlist">Shop</a></li>
-                        <li><a href="/home#allproducts">New Arrivals</a></li>
                         <li><a href="/about">About Us</a></li>
                         <li><a href="/contact">Contact</a></li>
+                        <li><a href="/orderlist">Orders</a></li>
                     </ul>
 
                     <div className="header-actions">

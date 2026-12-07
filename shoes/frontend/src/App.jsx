@@ -32,8 +32,7 @@ function App() {
       }
     }
   }, [])
-
-
+  
   return (
     <div className="app-shell">
       <Context.Provider value={{ setuserid, userid, setemail, email, utype, setutype, cartRevision, setCartRevision }}>

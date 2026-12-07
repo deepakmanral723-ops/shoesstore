@@ -9,12 +9,12 @@ export const Adminheader = () => {
         <header className="admin-header">
             <div className="admin-header-container">
                 <nav className="admin-navbar" aria-label="Admin navigation">
-                    <a href="/" className="admin-header-logo" aria-label="Shoes Store admin home">
+                    <a href="/home" className="admin-header-logo" aria-label="Shoes Store admin home">
                         SHOES<span>ADMIN</span>
                     </a>
 
                     <ul className="admin-nav-links">
-                        <li><a href="/home">Home</a></li>
+                        <li><a href="/dashboard">Dashboard</a></li>
                         <li><a href="/brandproduct">Brands</a></li>
                         <li><a href="/catagory">Category</a></li>
                         <li><a href="/product">Productlist</a></li>

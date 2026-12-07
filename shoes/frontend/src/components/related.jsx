@@ -6,7 +6,6 @@ export const Related = () => {
     const [cid] = useSearchParams()
     const cateid = cid.get("cid")
     const [brand, setbrand] = useState([])
-    
     const [product, setproduct] = useState([])
 
     const show = async () => {
@@ -37,6 +36,8 @@ export const Related = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 setproduct(res.data)
+                const bproducts=res.data.filter((a)=>a.Brand===Brand)
+               
             }
             else {
                 alert(res.msg)
@@ -69,6 +70,19 @@ export const Related = () => {
                     }
                 </div>
 
+                {brand.length > 0 && (
+                    <fieldset className="brand-filter">
+                        <legend className="brand-filter-title">Filter by brand</legend>
+                        <div className="brand-filter-options">
+                            {brand.map((brandOption) => (
+                                <label className="brand-filter-option" key={brandOption._id}>
+                                    <input type="checkbox" />
+                                    <span>{brandOption.Brand}</span>
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+                )}
 
                 <section className="category-products-section" aria-labelledby="category-products-title">
                     <h2 className="category-products-title" id="category-products-title">Products in this collection</h2>
@@ -82,7 +96,7 @@ export const Related = () => {
                                         </div>
                                         <div className="category-product-details">
                                             <h3>{a.Name}</h3>
-                                            <p>{a.Price}</p>
+                                            <p>₹ {a.Price}</p>
                                         </div>
                                     </article>
                                 </Link>

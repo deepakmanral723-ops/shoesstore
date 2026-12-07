@@ -15,6 +15,8 @@ import { Checkout } from "./checkout"
 import { Wishlists } from "./wishlist"
 import { Adminheader } from "./headeradmin"
 import { Address } from "./address"
+import { Order } from "./order"
+import { Dashboard } from "./dashboard"
 
 
 export const Rout = () => {
@@ -34,6 +36,8 @@ export const Rout = () => {
             <Route path="/wishlist" element={<Wishlists></Wishlists>}></Route>
             <Route path="/admin" element={<Adminheader></Adminheader>}></Route>
             <Route path="/address" element={<Address></Address>}></Route>
+            <Route path="/orderlist" element={<Order></Order>}></Route>
+            <Route path="/dashboard" element={<Dashboard></Dashboard>}></Route>
 
 
             <Route path="/product" element={<Productlist></Productlist>}></Route>

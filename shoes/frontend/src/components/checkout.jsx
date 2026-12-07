@@ -7,7 +7,7 @@ export const Checkout = () => {
 
     const [check, setcheck] = useState([])
     const { userid, setCartRevision } = useContext(Context)
-   
+
     const navigate = useNavigate()
 
 
@@ -22,7 +22,7 @@ export const Checkout = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 setcheck(res.data)
-                
+
             }
             else {
                 alert(res.msg)

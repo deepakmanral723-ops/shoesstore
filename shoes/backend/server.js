@@ -67,6 +67,15 @@ app.post("/api/register", async (req, res) => {
 
 
 })
+app.get("/api/alluser", async (req, res) => {
+    const result = await Registermodel.find()
+    if (result) {
+        res.send({ statuscode: 1, msg: "all register user", data: result })
+    }
+    else {
+        res.send({ statuscode: 0, msg: "error in all user" })
+    }
+})
 
 app.post("/api/login", async (req, res) => {
 
@@ -334,6 +343,15 @@ app.delete("/api/delete/:id", async (req, res) => {
         res.send({ statuscode: 0, msg: "error in delete" })
     }
 })
+app.delete("/api/clearcart/:id", async (req, res) => {
+    const result = await Cartmodel.deleteMany({ Userid: req.params.id })
+    if (result.deletedCount > 0) {
+        res.send({ statuscode: 1, msg: "cart clear" })
+    }
+    else {
+        res.send({ statuscode: 0, msg: "error in clear cart" })
+    }
+})
 
 const Wish = mongoose.Schema({
     Pname: String,
@@ -393,12 +411,16 @@ const Detail = mongoose.Schema({
     State: String,
     Code: String,
     Country: String,
+    Userid: String,
+    Payment: String,
+    Date: String,
+    Total: Number,
     Order: [{ Pname: String, Price: String, Pimg: String, Quantity: String }]
 
 })
 const Detailmodel = mongoose.model("Details", Detail, "Details")
 
-app.post("/api/detail", upload.none(), async (req, res) => {
+app.post("/api/detail", upload.single("pic"), async (req, res) => {
 
     const result = await Detailmodel({
 
@@ -411,6 +433,10 @@ app.post("/api/detail", upload.none(), async (req, res) => {
         State: req.body.state,
         Code: req.body.code,
         Country: req.body.country,
+        Userid: req.body.userid,
+        Payment: req.body.payment,
+        Date: new Date().toLocaleDateString('en-In', {day:'numeric', month: 'long', year: 'numeric',}),
+        Total: req.body.totalamount,
         Order: JSON.parse(req.body.order)
 
     })
@@ -426,3 +452,38 @@ app.post("/api/detail", upload.none(), async (req, res) => {
     }
 
 })
+app.get("/api/orderlist/:id", async (req, res) => {
+    const result = await Detailmodel.find({ Userid: req.params.id })
+    if (result) {
+        res.send({ statuscode: 1, msg: "check order list", data: result })
+    }
+    else {
+        res.send({ statuscode: 0, msg: "errror in orderlist" })
+    }
+})
+
+app.get("/api/allorder", async (req, res) => {
+    const result = await Detailmodel.find()
+    if (result) {
+        res.send({ statuscode: 1, msg: "alll order", data: result })
+    }
+    else {
+        res.send({
+            statuscode: 0, msg: "error in all order"
+        })
+    }
+})
+
+app.delete("/api/orderdelete/:id", async (req, res) => {
+    const result = await Detailmodel.deleteOne({ _id: req.params.id })
+    if (result.deletedCount > 0) {
+        res.send({ statuscode: 1, msg: "delete" })
+    }
+    else {
+        res.send({ statuscode: 0, msg: "error in detail delete" })
+    }
+
+})
+
+// clear cart api
+//pid model to find products
