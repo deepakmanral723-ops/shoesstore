@@ -16,7 +16,7 @@ const uploadDir = path.resolve(__dirname, "../frontend/public/uploads")
 
 const app = express()                      // make an app variable to connect express and cors
 app.use(cors({
-    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()) : true
+    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim().replace(/\/+$/, "")) : true
 }))
 app.use(express.json())                  // convert into json 
 
