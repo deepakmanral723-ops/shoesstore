@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { Bar, Pie } from "react-chartjs-2"
 import {
     ArcElement,
@@ -30,8 +30,9 @@ export const Dashboard = () => {
     const [revenue, setrevenue] = useState(0)
     const [cash, setcash] = useState(0)
     const [upi, setupi] = useState(0)
-
+    const {utype}=useContext(Context)
     const [net, setnet] = useState(0)
+    const navigate=useNavigate()
 
 
     const Orderdata = async () => {
@@ -234,7 +235,9 @@ export const Dashboard = () => {
 
 
     return (
-        <main className="admin-dashboard">
+       <>
+{
+    utype ==="Admin"? <main className="admin-dashboard">
             <div className="dashboard-heading">
                 <div>
                     <p className="dashboard-eyebrow">Store overview</p>
@@ -428,6 +431,8 @@ export const Dashboard = () => {
                     </div>
                 </article>
             </section>
-        </main>
+        </main>:navigate("/home")
+}
+       </>
     )
 }
