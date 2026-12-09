@@ -73,10 +73,10 @@ export const Home = () => {
                             data.map((a, index) => (
                                 <Link key={`${a._id}-${index}`} to={`/related?cid=${a._id}`}>
                                     <div className="category-item">
-                                     <img
-  src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Cateimg)}`}
-  alt={a.Category}
-/>
+                                        <img
+                                            src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Cateimg)}`}
+                                            alt={a.Category}
+                                        />
                                         <div className="category-item-content">
                                             <p>{a.Category}</p>
                                         </div>
@@ -178,7 +178,11 @@ export const Home = () => {
                             <Link key={a._id} to={`/buynow?pid=${a._id}`}>
                                 <article className="showproduct-card">
                                     <div className="showproduct-image-wrap">
-                                        <img className="showproduct-image" src={`/uploads/${a.Productimg}`} alt={a.Category} />
+                                        <img
+                                            className="showproduct-image"
+                                            src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Productimg)}`}
+                                            alt={a.Category}
+                                        />
                                     </div>
                                     <h3 className="showproduct-name">{a.Name}</h3>
                                     <h3>₹{a.Price}</h3>

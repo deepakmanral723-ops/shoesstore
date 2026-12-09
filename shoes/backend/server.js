@@ -17,7 +17,7 @@ const uploadDir = path.resolve(__dirname, "../frontend/public/uploads")
 const app = express()                      // make an app variable to connect express and cors
 app.use(cors({
     origin: ["https://shoesstore-pink.vercel.app", "http://localhost:5173"],
-    credentials:true
+    credentials: true
 }))
 app.use(express.json())                  // convert into json 
 
@@ -452,7 +452,7 @@ app.post("/api/detail", upload.single("pic"), async (req, res) => {
         Country: req.body.country,
         Userid: req.body.userid,
         Payment: req.body.payment,
-        Date: new Date().toLocaleDateString('en-In', {day:'numeric', month: 'long', year: 'numeric',}),
+        Date: new Date().toLocaleDateString('en-In', { day: 'numeric', month: 'long', year: 'numeric', }),
         Total: req.body.totalamount,
         Order: JSON.parse(req.body.order)
 

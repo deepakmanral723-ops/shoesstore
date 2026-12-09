@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { Context } from "./context"
 
@@ -84,7 +85,7 @@ export const Wishlists = () => {
                                 </button>
                                 <div className="wishlist-image-wrap">
                                     <img
-                                        src={`/uploads/${a.Pimage}`}
+                                        src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Pimage)}`}
                                         className="wishlist-image"
                                         alt={a.Pname}
                                     />

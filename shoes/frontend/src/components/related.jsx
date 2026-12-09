@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 
 export const Related = () => {
@@ -60,7 +61,7 @@ export const Related = () => {
                         brand.map((a) =>
                             <Link to={`/brandproduct?bid=${a._id}`}>
                                 <article className="related-card" key={a._id}>
-                                    <img src={`/uploads/${a.Brandimg}`} alt={a.Brand} />
+                                    <img src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Brandimg)}`} alt={a.Brand} />
                                     <div className="related-card-content">
                                         <h2>{a.Brand}</h2>
                                     </div>
@@ -92,7 +93,7 @@ export const Related = () => {
                                 <Link className="category-product-link" key={a._id} to={`/buynow?pid=${a._id}`}>
                                     <article className="category-product-card">
                                         <div className="category-product-image-wrap">
-                                            <img className="category-product-image" src={`/uploads/${a.Productimg}`} alt={a.Name} />
+                                            <img className="category-product-image" src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Productimg)}`} alt={a.Name} />
                                         </div>
                                         <div className="category-product-details">
                                             <h3>{a.Name}</h3>

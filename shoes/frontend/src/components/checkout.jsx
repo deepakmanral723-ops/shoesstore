@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
@@ -137,7 +138,7 @@ export const Checkout = () => {
                                             <img
                                                 className="checkout-item-image"
                                                 alt={a.Productname}
-                                                src={`/uploads/${a.Productimage}`}
+                                                src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Productimage)}`}
                                             />
                                             <div className="purchase-item-details">
                                                 <span className="purchase-item-label">Item</span>

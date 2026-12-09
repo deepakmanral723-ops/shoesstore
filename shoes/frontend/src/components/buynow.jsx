@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { Context } from "./context"
@@ -137,7 +138,7 @@ export const Buynow = () => {
                                 <div className="buy-now-gallery">
                                     <div className="buy-now-image-frame">
                                         <span className="buy-now-discount-badge">38% OFF</span>
-                                        <img src={`/uploads/${a.Productimg}`} className="buy-now-image" alt="Everyday Sneakers" />
+                                        <img src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Productimg)}`} className="buy-now-image" alt="Everyday Sneakers" />
                                     </div>
                                     <div className="buy-now-gallery-thumbnails" aria-hidden="true">
                                         <span className="buy-now-thumbnail buy-now-thumbnail-active" />

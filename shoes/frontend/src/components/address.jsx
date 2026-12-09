@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { useState } from "react"
 import { useContext } from "react"
@@ -219,7 +220,7 @@ export const Address = () => {
                                 <article className="cart-product-item" key={item._id}>
                                     <img
                                         className="cart-product-image"
-                                        src={`/uploads/${item.Productimage}`}
+                                        src={`${API_BASE_URL}/uploads/${encodeURIComponent(item.Productimage)}`}
                                         alt={item.Productname}
                                     />
                                     <div className="cart-product-details">

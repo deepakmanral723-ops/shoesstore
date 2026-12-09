@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { Context } from "./context"
 
@@ -112,7 +113,7 @@ export const Order = () => {
                                             <img
                                                 className="orders-product-image"
 
-                                                src={`/uploads/${a.Pimg}`}
+                                                src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Pimg)}`}
                                                 alt="Adidas running sneakers"
                                             />
                                         </div>

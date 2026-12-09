@@ -1,4 +1,5 @@
 ﻿import { Link } from "react-router-dom"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 
 export const Aboutus = () => {
@@ -18,7 +19,7 @@ export const Aboutus = () => {
             <section className="about-story">
                 <div className="about-story-grid">
                     <div className="about-story-image">
-                        <img src="/uploads/1792065895108-pexels-chuck-8473579.jpg" alt="A selection of modern sneakers" />
+                        <img src={`${API_BASE_URL}/uploads/1792065895108-pexels-chuck-8473579.jpg`} alt="A selection of modern sneakers" />
                     </div>
                     <div className="about-story-content">
                         <p className="about-section-tag">About ShoeStore</p>
