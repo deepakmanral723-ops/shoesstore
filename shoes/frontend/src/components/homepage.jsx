@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { API_BASE_URL } from "../api.js"
 import "./style.css"
 
 export const Home = () => {
@@ -72,7 +73,10 @@ export const Home = () => {
                             data.map((a, index) => (
                                 <Link key={`${a._id}-${index}`} to={`/related?cid=${a._id}`}>
                                     <div className="category-item">
-                                        <img src={`/uploads/${a.Cateimg}`} alt={a.Category} />
+                                     <img
+  src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Cateimg)}`}
+  alt={a.Category}
+/>
                                         <div className="category-item-content">
                                             <p>{a.Category}</p>
                                         </div>

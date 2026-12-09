@@ -7,6 +7,7 @@ export const Register = () => {
     const [lastname, setlastname] = useState("")
     const [email, setemail] = useState("")
     const [password, setpassword] = useState("")
+    const navigate = useNavigate()
 
 
     const signin = async (e) => {
@@ -20,6 +21,7 @@ export const Register = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 alert(res.msg)
+                navigate("/")
             }
             else if (res.statuscode === 2) {
                 alert("already registered with that email")
