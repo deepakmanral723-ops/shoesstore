@@ -16,7 +16,7 @@ const uploadDir = path.resolve(__dirname, "../frontend/public/uploads")
 
 const app = express()                      // make an app variable to connect express and cors
 app.use(cors({
-    origin:["https://shoesstore-pink.vercel.app"],
+    origin: ["https://shoesstore-pink.vercel.app", "http://localhost:5173"],
     credentials:true
 }))
 app.use(express.json())                  // convert into json 
