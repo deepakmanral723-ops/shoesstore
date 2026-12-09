@@ -7,7 +7,7 @@ export const Order = () => {
     const [store, setstore] = useState([])
 
     const removeOrder = async (id) => {
-        const result = await fetch(`http://localhost:9000/api/orderdelete/${id}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/orderdelete/${id}`, {
             method: "delete"
         })
         if (result) {
@@ -23,7 +23,7 @@ export const Order = () => {
     }
 
     const Myorder = async () => {
-        const result = await fetch(`http://localhost:9000/api/orderlist/${userid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/orderlist/${userid}`, {
             method: "get"
         })
         if (result) {

@@ -9,7 +9,7 @@ export const Related = () => {
     const [product, setproduct] = useState([])
 
     const show = async () => {
-        const result = await fetch(`http://localhost:9000/api/getbrand/${cateid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/getbrand/${cateid}`, {
             method: "get"
         })
         if (result) {
@@ -29,15 +29,15 @@ export const Related = () => {
     }, [])
 
     const getproduct = async () => {
-        const result = await fetch(`http://localhost:9000/api/categoryproduct/${cateid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/categoryproduct/${cateid}`, {
             method: "get"
         })
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
                 setproduct(res.data)
-                const bproducts=res.data.filter((a)=>a.Brand===Brand)
-               
+                const bproducts = res.data.filter((a) => a.Brand === Brand)
+
             }
             else {
                 alert(res.msg)

@@ -31,7 +31,7 @@ export const Buynow = () => {
 
 
     const loadProduct = async () => {
-        const result = await fetch(`http://localhost:9000/api/buynow/${pd}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/buynow/${pd}`, {
             method: "get"
         })
         const res = await result.json()
@@ -56,7 +56,7 @@ export const Buynow = () => {
         items.append("qty", String(quantity))
         items.append("userid", userid)
 
-        const result = await fetch(`http://localhost:9000/api/cart`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/cart`, {
             method: "post",
             body: items
         })
@@ -86,7 +86,7 @@ export const Buynow = () => {
         item.append("rate", String(product.Price))
         item.append("userid", userid)
 
-        const result = await fetch(`http://localhost:9000/api/wishlist`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/wishlist`, {
             method: "post",
             body: item
 

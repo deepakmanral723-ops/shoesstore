@@ -12,7 +12,7 @@ export const Login2 = () => {
 
     const login = async (q) => {
         q.preventDefault()
-        const result = await fetch("http://localhost:9000/api/login", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/login", {
             method: "post",
             body: JSON.stringify({ email, pass }),
             headers: { "Content-type": "application/json" }

@@ -27,7 +27,7 @@ export const Productlist = () => {
 
 
     const getcat = async () => {
-        const result = await fetch("http://localhost:9000/api/getcategory", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/getcategory", {
             method: "get"
         })
         if (result) {
@@ -44,7 +44,7 @@ export const Productlist = () => {
     }
 
     const getbrand = async () => {
-        const result = await fetch(`http://localhost:9000/api/getbrand/${catid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/getbrand/${catid}`, {
             method: "get"
         })
         if (result) {
@@ -91,7 +91,7 @@ export const Productlist = () => {
         item.append("price", String(price))
         item.append("saleprice", String(saleprice || 0))
 
-        const result = await fetch("http://localhost:9000/api/prices", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/prices", {
             method: "post",
             body: item
         })

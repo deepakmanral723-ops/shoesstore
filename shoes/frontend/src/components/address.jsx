@@ -63,7 +63,7 @@ export const Address = () => {
         data.append("totalamount", grandtotal)
         data.append("order", JSON.stringify(Store))
 
-        const result = await fetch(`http://localhost:9000/api/detail`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/detail`, {
             method: "post",
             body: data
         })
@@ -83,7 +83,7 @@ export const Address = () => {
 
     }
     const Clear = async () => {
-        const result = await fetch(`http://localhost:9000/api/clearcart/${userid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/clearcart/${userid}`, {
             method: "delete"
         })
         if (result) {
@@ -100,7 +100,7 @@ export const Address = () => {
     const Products = async () => {
         if (!userid) return
 
-        const result = await fetch(`http://localhost:9000/api/checkout/${userid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/checkout/${userid}`, {
             method: "get"
         })
         if (result) {

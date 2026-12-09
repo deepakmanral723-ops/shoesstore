@@ -14,7 +14,7 @@ export const Header = () => {
     const Cartitems = async () => {
         if (!userid) return
 
-        const result = await fetch(`http://localhost:9000/api/checkout/${userid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/checkout/${userid}`, {
             method: "get"
         })
         if (result) {

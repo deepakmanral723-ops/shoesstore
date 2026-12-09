@@ -9,7 +9,7 @@ export const Wishlists = () => {
     const { userid } = useContext(Context)
 
     const info = async () => {
-        const result = await fetch(`http://localhost:9000/api/getwish/${userid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/getwish/${userid}`, {
             method: "get"
         })
         if (result) {
@@ -28,7 +28,7 @@ export const Wishlists = () => {
         info()
     }, [userid])
     const remove = async (id) => {
-        const result = await fetch(`http://localhost:9000/api/removeitem/${id}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/removeitem/${id}`, {
             method: "delete"
         })
         if (result) {

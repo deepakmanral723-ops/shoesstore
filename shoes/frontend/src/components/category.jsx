@@ -14,7 +14,7 @@ export const Catagory = () => {
         data.append("category", category)  // scheama name,usestatename
         data.append("pic", cateimg)       // scheama name,usestatename
 
-        const result = await fetch("http://localhost:9000/api/category", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/category", {
             method: "post",
             body: data
         })
@@ -38,7 +38,7 @@ export const Catagory = () => {
     }, [])
 
     const getmethod = async () => {
-        const result = await fetch("http://localhost:9000/api/getcategory", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/getcategory", {
             method: "get"
         })
         if (result) {
@@ -58,7 +58,7 @@ export const Catagory = () => {
         data2.append("brand", brand)
         data2.append("pic", brandimg)
         data2.append("category", brandcat)
-        const result = await fetch("http://localhost:9000/api/branded", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/branded", {
             method: "post",
             body: data2
         })

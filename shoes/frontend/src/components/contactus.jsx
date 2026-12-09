@@ -11,7 +11,7 @@ export const Contactus = () => {
     const contactUs = async (event) => {
         event.preventDefault()
         try {
-            const result = await fetch("http://localhost:9000/api/contactus", {
+            const result = await fetch("https://shoesstore-d9f9.onrender.com/api/contactus", {
                 method: "POST",
                 body: JSON.stringify({ name, Email: email, phone, subject, message }),
                 headers: { "Content-Type": "application/json" }

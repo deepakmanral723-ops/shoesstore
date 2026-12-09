@@ -13,7 +13,7 @@ export const Home = () => {
 
 
     const getmethod = async () => {
-        const result = await fetch("http://localhost:9000/api/getcategory", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/getcategory", {
             method: "get"
         })
         if (result) {
@@ -30,7 +30,7 @@ export const Home = () => {
 
 
     const getbrands = async () => {
-        const result = await fetch("http://localhost:9000/api/getproduct", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/getproduct", {
             method: "get"
         })
         const res = await result.json()

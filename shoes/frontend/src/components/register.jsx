@@ -11,7 +11,7 @@ export const Register = () => {
 
     const signin = async (e) => {
         e.preventDefault()
-        const result = await fetch("http://localhost:9000/api/register", {
+        const result = await fetch("https://shoesstore-d9f9.onrender.com/api/register", {
             method: "post",
             body: JSON.stringify({ firstname, lastname, email, password }),
             headers: { "Content-type": "application/json" }

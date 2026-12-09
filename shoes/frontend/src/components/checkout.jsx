@@ -15,7 +15,7 @@ export const Checkout = () => {
     const detail = async () => {
         if (!userid) return
 
-        const result = await fetch(`http://localhost:9000/api/checkout/${userid}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/checkout/${userid}`, {
             method: "get"
         })
         if (result) {
@@ -52,7 +52,7 @@ export const Checkout = () => {
         }
     }
     const newupdate = async (id, qty) => {
-        const result = await fetch(`http://localhost:9000/api/updqty/${id}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/updqty/${id}`, {
             method: "put",
             body: JSON.stringify({ new: qty }),
             headers: { "Content-type": "application/json" }
@@ -72,7 +72,7 @@ export const Checkout = () => {
 
 
     const remove = async (id) => {
-        const result = await fetch(`http://localhost:9000/api/delete/${id}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/delete/${id}`, {
             method: "delete"
         })
         if (result) {

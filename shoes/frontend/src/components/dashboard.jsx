@@ -35,7 +35,7 @@ export const Dashboard = () => {
 
 
     const Orderdata = async () => {
-        const result = await fetch(`http://localhost:9000/api/allorder`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/allorder`, {
             method: "get"
         })
         if (result) {
@@ -62,7 +62,7 @@ export const Dashboard = () => {
 
     }
     const Usernumber = async () => {
-        const result = await fetch(`http://localhost:9000/api/alluser`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/alluser`, {
             method: "get"
         })
         if (result) {
@@ -77,7 +77,7 @@ export const Dashboard = () => {
 
     }
     const Products = async () => {
-        const result = await fetch(`http://localhost:9000/api/getproduct`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/getproduct`, {
             method: "get"
         })
         if (result) {
@@ -143,10 +143,10 @@ export const Dashboard = () => {
 
     }
     const piedata = {
-       labels: ["UPI", "NET BANKING", "CASH"],
+        labels: ["UPI", "NET BANKING", "CASH"],
         datasets: [
             {
-               label: "Payments",
+                label: "Payments",
                 data: [upi, net, cash],
                 backgroundColor: ["#14b8a6", "#6366f1", "#f59e0b"],
                 hoverBackgroundColor: ["#0f9488", "#4f46e5", "#d97706"],

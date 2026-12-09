@@ -10,7 +10,7 @@ export const Brandproducts = () => {
     const getproducts = async () => {
         if (!bi) return
 
-        const result = await fetch(`http://localhost:9000/api/getbybrand/${bi}`, {
+        const result = await fetch(`https://shoesstore-d9f9.onrender.com/api/getbybrand/${bi}`, {
             method: "get"
         })
 
