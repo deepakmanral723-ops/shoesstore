@@ -46,6 +46,7 @@ export const Brandproducts = () => {
                                 </div>
                                 <div className="related-card-content">
                                     <h2>{a.Name}</h2>
+                                    <h3>₹{a.Price}</h3>
                                 </div>
                             </article>
                         </Link>
