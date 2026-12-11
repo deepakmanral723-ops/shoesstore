@@ -74,7 +74,7 @@ export const Register = () => {
                                 <input onChange={(a) => setpassword(a.target.value)} type="password" id="register-password" placeholder="Create a password" required="" />
                             </div>
                         </div>
-                        <button className="register-submit" type="button" onClick={signin}>Create Account <span>→</span></button>
+                        <button className="register-submit" onClick={signin}>Create Account <span>→</span></button>
                         <div className="register-divider"><span>Already have an account?</span></div>
                         <Link to="/" className="register-login">Sign in</Link>
                     </form>
