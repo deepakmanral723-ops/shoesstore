@@ -51,39 +51,30 @@ const Register = mongoose.Schema(
 const Registermodel = mongoose.model("Registers", Register, "Registers")
 
 app.post("/api/register", async (req, res) => {
+    const { firstname, lastname, email, password } = req.body || {}
 
-    const hash = bcrypt.hashSync(req.body.password, 10)
+    if (![firstname, lastname, email, password].every(
+        (value) => typeof value === "string" && value.trim()
+    )) {
+        return res.status(400).json({ statuscode: 0, msg: "all fields are required" })
+    }
 
+    const normalizedEmail = email.trim()
+    const existingUser = await Registermodel.findOne({ Email: normalizedEmail })
+    if (existingUser) {
+        return res.status(409).json({ statuscode: 2, msg: "email already used" })
+    }
 
-    const exist = await Registermodel.findOne({
-        Email: req.body.email
+    const hash = await bcrypt.hash(password, 10)
+    await Registermodel.create({
+        Firstname: firstname.trim(),
+        Lastname: lastname.trim(),
+        Email: normalizedEmail,
+        Password: hash,
+        UserType: "User"
     })
-    console.log(exist)
-    if (exist) {
-        res.send({ statuscode: 2, mgs: "email already used" })
-    }
-    else {
-        const result = await Registermodel({
-            Firstname: req.body.firstname,
-            Lastname: req.body.lastname,
-            Email: req.body.email,
-            Password: hash,
-            UserType: "User"
-        })
-        if (result) {
-            const response = await result.save()
-            console.log(response)
-            if (response) {
-                res.send({ statuscode: 1, msg: "registered" })
-            }
-            else {
-                res.send({ statuscode: 0, msg: "error" })
-            }
-        }
-    }
 
-
-
+    return res.status(201).json({ statuscode: 1, msg: "registered" })
 })
 app.get("/api/alluser", async (req, res) => {
     const result = await Registermodel.find()
