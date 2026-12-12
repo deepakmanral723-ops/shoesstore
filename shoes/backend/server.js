@@ -3,6 +3,7 @@ require("dotenv").config()
 const cors = require("cors")         //connect all packages
 const express = require("express")  //connect all packages
 const multer = require("multer")
+const { v2: cloudinary } = require("cloudinary")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const path = require("path")
@@ -13,6 +14,12 @@ const mongoUri = process.env.MONGODB_URI
 const port = process.env.PORT || 9000
 const frontendDist = path.resolve(__dirname, "../frontend/dist")
 const uploadDir = path.resolve(__dirname, "../frontend/public/uploads")
+const cloudinaryConfig = {
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+}
+cloudinary.config(cloudinaryConfig)
 
 const app = express()                      // make an app variable to connect express and cors
 app.use(cors({
@@ -27,6 +34,10 @@ if (!key) {
 }
 if (!mongoUri) {
     console.error("MONGODB_URI is required")
+    process.exit(1)
+}
+if (!cloudinaryConfig.cloud_name || !cloudinaryConfig.api_key || !cloudinaryConfig.api_secret) {
+    console.error("CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET are required")
     process.exit(1)
 }
 
@@ -137,21 +148,22 @@ app.post("/api/contactus", async (req, res) => {
 
 
 
-var pic;
-
-const mystorage = multer.diskStorage({  // multer job received a file. Where should I save it, and                                      what should I call it?"
-
-
-    destination: (req, file, cb) => {
-        fs.mkdirSync(uploadDir, { recursive: true })
-        cb(null, uploadDir) // multer send image to giving destination
-    },
-    filename: (req, file, cb) => {
-        pic = Date.now() + "-" + file.originalname,  // multer provide name to the image
-            cb(null, pic)
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (!file.mimetype.startsWith("image/")) return cb(new Error("Only image files are allowed"))
+        cb(null, true)
     }
 })
-const upload = multer({ storage: mystorage })
+const uploadImage = (file, folder) => new Promise((resolve, reject) => {
+    if (!file) return reject(new Error("An image file is required"))
+    const stream = cloudinary.uploader.upload_stream({ folder, resource_type: "image" }, (error, result) => {
+        if (error) return reject(error)
+        resolve(result.secure_url)
+    })
+    stream.end(file.buffer)
+})
 
 const Categorys = mongoose.Schema({
 
@@ -161,10 +173,10 @@ const Categorys = mongoose.Schema({
 })
 const Categorymodel = mongoose.model("Category", Categorys, "Category")
 app.post("/api/category", upload.single("pic"), async (req, res) => {
-
+    const imageUrl = await uploadImage(req.file, "shoesstore/categories")
     const result = await Categorymodel({
         Category: req.body.category,
-        Cateimg: pic
+        Cateimg: imageUrl
 
     })
     if (result) {
@@ -197,10 +209,11 @@ const Brands = mongoose.Schema({
 })
 const Brandmodel = mongoose.model("Brand", Brands, "Brand")
 app.post("/api/branded", upload.single("pic"), async (req, res) => {
+    const imageUrl = await uploadImage(req.file, "shoesstore/brands")
     const result = await Brandmodel({
         Category: req.body.category,
         Brand: req.body.brand,
-        Brandimg: pic
+        Brandimg: imageUrl
     })
     if (result) {
         const response = await result.save()
@@ -236,12 +249,13 @@ const Products = mongoose.Schema({
 const Productmodel = mongoose.model("Product", Products, "Product")
 
 app.post("/api/prices", upload.single("pic"), async (req, res) => {
+    const imageUrl = await uploadImage(req.file, "shoesstore/products")
     const result = await Productmodel({
         Name: req.body.productname,
         Category: req.body.cat,
         Brand: req.body.brand,
         Description: req.body.description,
-        Productimg: pic,
+        Productimg: imageUrl,
         Price: req.body.price,
         Saleprice: req.body.saleprice,
         Quantity: req.body.qty
@@ -497,7 +511,15 @@ app.get("/api/health", (req, res) => {
     res.status(200).json({ status: "ok" })
 })
 
-app.use("/uploads", express.static(uploadDir))
+app.use("/uploads", (req, res, next) => {
+    // Keep old database filenames working and redirect encoded Cloudinary URLs.
+    let imagePath
+    try { imagePath = decodeURIComponent(req.path.slice(1)) } catch { return res.sendStatus(400) }
+    if (imagePath.startsWith("https://") && new URL(imagePath).hostname.endsWith(".cloudinary.com")) {
+        return res.redirect(302, imagePath)
+    }
+    return next()
+}, express.static(uploadDir))
 
 if (fs.existsSync(frontendDist)) {
     app.use(express.static(frontendDist))
