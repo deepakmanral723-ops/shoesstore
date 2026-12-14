@@ -263,7 +263,7 @@ app.post("/api/prices", upload.single("pic"), async (req, res) => {
     if (result) {
         const response = await result.save()
         if (response) {
-            res.send({ statuscode: 1, msg: "price post success" })
+            res.send({ statuscode: 1, msg: "Product saved successfully" })
         }
         else {
             res.send({ statuscode: 0, msg: "error in price " })
