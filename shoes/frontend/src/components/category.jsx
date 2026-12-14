@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Catagory = () => {
     const Navigate = useNavigate()
@@ -25,10 +26,10 @@ export const Catagory = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                // alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "success" })
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
@@ -47,11 +48,9 @@ export const Catagory = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                // alert(res.msg)
                 setcdata(res.data)
             }
             else {
-                // alert(res.msg)
             }
         }
     }
@@ -69,11 +68,11 @@ export const Catagory = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "success" })
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }

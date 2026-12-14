@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { API_BASE_URL } from "../api.js"
+import Swal from "sweetalert2"
 import "./style.css"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { Context } from "./context"
@@ -40,14 +41,14 @@ export const Buynow = () => {
             setpurachse(res.data)
         }
         else {
-            alert(res.msg)
+            Swal.fire({ title: res.msg, icon: "error" })
         }
     }
 
 
     const cart = async () => {
         if (!product) {
-            alert("Product details are still loading.")
+            Swal.fire({ title: "Product details are still loading.", icon: "error" })
             return
         }
         const items = new FormData()
@@ -69,7 +70,7 @@ export const Buynow = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 
@@ -78,7 +79,7 @@ export const Buynow = () => {
 
     const store = async () => {
         if (!product) {
-            alert("Product details are still loading.")
+            Swal.fire({ title: "Product details are still loading.", icon: "error" })
             return
         }
         const item = new FormData()
@@ -98,7 +99,7 @@ export const Buynow = () => {
                 navigate(`/wishlist`)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 

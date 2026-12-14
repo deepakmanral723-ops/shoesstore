@@ -1,4 +1,5 @@
 ﻿import { useState } from "react"
+import Swal from "sweetalert2"
 import "./style.css"
 
 export const Contactus = () => {
@@ -17,12 +18,12 @@ export const Contactus = () => {
                 headers: { "Content-Type": "application/json" }
             })
             const response = await result.json()
-            alert(response.msg)
+            Swal.fire({ title: response.msg, icon: response.statuscode === 1 ? "success" : "error" })
             if (response.statuscode === 1) {
                 setName(""); setEmail(""); setPhone(""); setSubject(""); setMessage("")
             }
         } catch {
-            alert("Unable to send your message. Please try again later.")
+            Swal.fire({ title: "Unable to send your message. Please try again later.", icon: "error" })
         }
     }
 

@@ -2,6 +2,7 @@
 import { Link, useNavigate } from "react-router-dom"
 import "./style.css"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 
 export const Login2 = () => {
 
@@ -21,12 +22,12 @@ export const Login2 = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 localStorage.setItem("keyname", JSON.stringify(res.jwttoken))
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "success" })
                 setutype(res.data.UserType)
                 navigate("/home")
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }

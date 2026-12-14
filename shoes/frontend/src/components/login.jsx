@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Swal from "sweetalert2"
 
 export const Login = () => {
     const [email, setEmail] = useState("")
@@ -16,9 +17,9 @@ export const Login = () => {
         const response = await result.json()
 
         if (result.ok && response.statuscode === 1) {
-            alert(response.msg)
+            Swal.fire({ title: response.msg, icon: "success" })
         } else {
-            alert(response.msg || "Login failed")
+            Swal.fire({ title: response.msg || "Login failed", icon: "error" })
         }
     }
 

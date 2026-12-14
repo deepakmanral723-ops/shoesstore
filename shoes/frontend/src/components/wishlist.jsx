@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 
 export const Wishlists = () => {
 
@@ -17,11 +18,10 @@ export const Wishlists = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 setdata(res.data)
-                // alert(res.msg)
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
@@ -35,11 +35,10 @@ export const Wishlists = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                // alert(res.msg)
                 info()
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }

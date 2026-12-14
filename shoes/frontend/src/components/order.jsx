@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 
 export const Order = () => {
     const { userid } = useContext(Context)
@@ -17,7 +18,7 @@ export const Order = () => {
                 Myorder()
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 
@@ -34,7 +35,7 @@ export const Order = () => {
                 setstore(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 

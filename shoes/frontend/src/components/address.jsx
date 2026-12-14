@@ -11,15 +11,6 @@ import Swal from "sweetalert2"
 
 export const Address = () => {
 
-    const sweetalert = () => {
-
-        Swal.fire({
-            title: "Order Confirmed",
-            icon: "success",
-            draggable: true
-        });
-    }
-
     const [items, setitems] = useState([])
     const { userid } = useContext(Context)
 
@@ -71,14 +62,14 @@ export const Address = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                sweetalert()
+                Swal.fire({ title: "Order Confirmed", icon: "success", draggable: true })
                 Products()
                 settotal(0)
                 settax(0)
                 setgrandtotal(0)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 
@@ -94,7 +85,7 @@ export const Address = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
@@ -110,7 +101,7 @@ export const Address = () => {
                 setitems(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 

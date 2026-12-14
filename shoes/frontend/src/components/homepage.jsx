@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { API_BASE_URL } from "../api.js"
+import Swal from "sweetalert2"
 import "./style.css"
 
 export const Home = () => {
@@ -20,12 +21,10 @@ export const Home = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                // alert(res.msg)
                 setdata(res.data)
             }
         }
         else {
-            // alert(res.msg)
         }
     }
 
@@ -36,12 +35,11 @@ export const Home = () => {
         })
         const res = await result.json()
         if (res.statuscode === 1) {
-            // alert(res.msg)
             setproduct(res.data)
         }
-        else (alert(
-            res.msg
-        ))
+        else {
+            Swal.fire({ title: res.msg, icon: "error" })
+        }
     }
     useEffect(() => {
         getbrands()

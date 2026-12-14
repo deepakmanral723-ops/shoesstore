@@ -12,6 +12,7 @@ import {
 } from "chart.js"
 import "./style.css"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Legend, Tooltip)
 
@@ -57,7 +58,7 @@ export const Dashboard = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 
@@ -72,7 +73,7 @@ export const Dashboard = () => {
                 settotaluser(res.data.length)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 
@@ -87,7 +88,7 @@ export const Dashboard = () => {
                 settotalproduct(res.data.length)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }

@@ -3,6 +3,7 @@ import { API_BASE_URL } from "../api.js"
 import "./style.css"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Checkout = () => {
 
@@ -26,7 +27,7 @@ export const Checkout = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
@@ -63,7 +64,7 @@ export const Checkout = () => {
             return true
 
         }
-        alert(res.msg)
+        Swal.fire({ title: res.msg, icon: "error" })
         return false
     }
 
@@ -83,7 +84,7 @@ export const Checkout = () => {
                 detail()
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }

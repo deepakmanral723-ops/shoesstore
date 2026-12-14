@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import "./style.css"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 
 export const Header = () => {
     const { userid, cartRevision } = useContext(Context)
@@ -23,7 +24,7 @@ export const Header = () => {
                 setlist(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }

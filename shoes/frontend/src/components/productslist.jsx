@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import "./style.css"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Productlist = () => {
     const [formMessage, setFormMessage] = useState("")
@@ -42,7 +43,7 @@ export const Productlist = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
@@ -59,7 +60,7 @@ export const Productlist = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 
@@ -103,11 +104,11 @@ export const Productlist = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 setFormMessage(res.msg || "Product saved successfully.")
-                alert(res.msg)
+                Swal.fire({ title: res.msg || "Product saved successfully.", icon: "success" })
             }
             else {
                 setFormMessage(res.msg || "Unable to save product.")
-                alert(res.msg)
+                Swal.fire({ title: res.msg || "Unable to save product.", icon: "error" })
             }
         }
     }

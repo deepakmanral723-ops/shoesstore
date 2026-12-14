@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { API_BASE_URL } from "../api.js"
+import Swal from "sweetalert2"
 import "./style.css"
 
 export const Brandproducts = () => {
@@ -21,7 +22,7 @@ export const Brandproducts = () => {
         if (res.statuscode === 1) {
             setProduct(res.data)
         } else {
-            alert(res.msg)
+            Swal.fire({ title: res.msg, icon: "error" })
         }
     }
 

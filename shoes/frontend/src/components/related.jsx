@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { API_BASE_URL } from "../api.js"
 import "./style.css"
+import Swal from "sweetalert2"
 
 export const Related = () => {
     const [cid] = useSearchParams()
@@ -20,7 +21,7 @@ export const Related = () => {
                 setbrand(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
@@ -41,7 +42,7 @@ export const Related = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
 

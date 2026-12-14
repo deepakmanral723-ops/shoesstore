@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import "./style.css"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Register = () => {
     const [firstname, setfirstname] = useState("")
@@ -21,14 +22,14 @@ export const Register = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "success" })
                 navigate("/")
             }
             else if (res.statuscode === 2) {
-                alert("already registered with that email")
+                Swal.fire({ title: "Already registered with that email", icon: "error" })
             }
             else {
-                alert(res.msg)
+                Swal.fire({ title: res.msg, icon: "error" })
             }
         }
     }
