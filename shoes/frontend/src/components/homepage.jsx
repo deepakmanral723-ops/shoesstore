@@ -52,7 +52,7 @@ export const Home = () => {
 
             <section className="p-0">
                 <Link to="/shop" className="home text-center">
-                    <img src="../assets/images/shoes/full-banner/1.png" alt="" className="img-fluid blur-up lazyload" />
+                    <img src="..\assets\images\shoes\full-banner\Premium Shoes for Every Move.png" alt="" className="img-fluid blur-up lazyload" />
                 </Link>
             </section>
 
