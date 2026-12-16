@@ -8,7 +8,7 @@ export const Login2 = () => {
 
     const [email, setemail] = useState("")
     const [pass, setpass] = useState("")
-    const { setutype } = useContext(Context)
+    const { setutype,setuserid } = useContext(Context)
     const navigate = useNavigate()
 
     const login = async (q) => {
@@ -24,6 +24,7 @@ export const Login2 = () => {
                 localStorage.setItem("keyname", JSON.stringify(res.jwttoken))
                 Swal.fire({ title: res.msg, icon: "success" })
                 setutype(res.data.UserType)
+                setuserid(res.data._id)
                 navigate("/home")
             }
             else {
