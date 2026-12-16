@@ -27,8 +27,7 @@ function App() {
         setuserid(decode.id)
         setemail(decode.email)
         setutype(decode.utype)
-        console.log(decode.id)
-        console.log(decode.email)
+      
       }
     }
   }, [])

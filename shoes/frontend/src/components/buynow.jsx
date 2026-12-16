@@ -47,6 +47,10 @@ export const Buynow = () => {
 
 
     const cart = async () => {
+        if (!userid) {
+            Swal.fire({ title: "Please log in to continue.", icon: "info" })
+            return
+        }
         if (!product) {
             Swal.fire({ title: "Product details are still loading.", icon: "error" })
             return

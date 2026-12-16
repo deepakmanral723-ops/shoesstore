@@ -110,7 +110,7 @@ app.post("/api/login", async (req, res) => {
         let token = jwt.sign({
             id: result._id, email: result.Email, utype: result.UserType
         }, key, { expiresIn: "1h" })
-        res.send({ statuscode: 1, msg: "password matched", data: result, jwttoken: token })
+        res.send({ statuscode: 1, msg: "successfully login", data: result, jwttoken: token })
     }
     else {
         res.status(401).send({ statuscode: 0, msg: "password error" })
