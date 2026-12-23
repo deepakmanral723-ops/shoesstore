@@ -22,12 +22,12 @@ export const Rout = () => {
     return (
         <Routes>
             <Route path="/register" element={<Register />}></Route>
-            <Route path="/login" element={<Login />}></Route>
+            <Route path="/login" element={<Login2></Login2>}></Route>
             <Route path="/about" element={<Aboutus />}></Route>
             <Route path="/contact" element={<Contactus />}></Route>
             <Route path="/home" element={<Home />}></Route>
             <Route path="/shop" element={<Home />}></Route>
-            <Route path="/" element={<Login2></Login2>}></Route>
+            <Route path="/" element={<Home></Home>}></Route>
             <Route path="/category" element={<Catagory />}></Route>
             <Route path="/catagory" element={<Navigate to="/category" replace />}></Route>
             <Route path="/related" element={<Related></Related>}></Route>

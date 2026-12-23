@@ -23,7 +23,7 @@ export const Register = () => {
             const res = await result.json()
             if (res.statuscode === 1) {
                 Swal.fire({ title: res.msg, icon: "success" })
-                navigate("/")
+                navigate("/login")
             }
             else if (res.statuscode === 2) {
                 Swal.fire({ title: "Already registered with that email", icon: "error" })
@@ -77,7 +77,7 @@ export const Register = () => {
                         </div>
                         <button className="register-submit" onClick={signin}>Create Account <span>→</span></button>
                         <div className="register-divider"><span>Already have an account?</span></div>
-                        <Link to="/" className="register-login">Sign in</Link>
+                        <Link to="/login" className="register-login">Sign in</Link>
                     </form>
                 </div>
             </div>

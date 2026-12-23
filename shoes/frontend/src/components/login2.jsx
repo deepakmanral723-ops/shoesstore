@@ -25,7 +25,7 @@ export const Login2 = () => {
                 Swal.fire({ title: res.msg, icon: "success" })
                 setutype(res.data.UserType)
                 setuserid(res.data._id)
-                navigate("/home")
+                navigate("/")
             }
             else {
                 Swal.fire({ title: res.msg, icon: "error" })

@@ -76,7 +76,7 @@ export const Header = () => {
                             }
                         </Link>
 
-                        <Link to="/" className="header-login" onClick={Clear}>Sign In</Link>
+                        <Link to="/login" className="header-login" onClick={Clear}>Sign In</Link>
                     </div>
                 </nav>
             </div>

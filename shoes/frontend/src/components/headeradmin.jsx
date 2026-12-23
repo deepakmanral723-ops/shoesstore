@@ -21,7 +21,7 @@ export const Adminheader = () => {
                         <li><Link to="/product">Productlist</Link></li>
                     </ul>
 
-                    <Link to="/" className="admin-signin" onClick={clear}>Sign In</Link>
+                    <Link to="/login" className="admin-signin" onClick={clear}>Sign In</Link>
                 </nav>
             </div>
         </header>
